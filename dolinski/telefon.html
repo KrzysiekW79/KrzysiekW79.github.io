@@ -1,0 +1,631 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Podgląd: landing Doliński pod Metę</title>
+<meta name="claude:search" content="Podgląd krótkiego landingu z bezpłatną wyceną nieruchomości w Warszawie z wyceniarką online na górze. Dalej opinie z Google, sytuacje sprzedających, miejsce na film, zdjęcia sprzedanych mieszkań, drugie opinie i jeszcze raz wyceniarka. Pasek na górze przełącza trzy hasła. Nic nie jest wysyłane, kwota w wyceniarce jest przykładowa.">
+<meta name="description" content="Sprawdź, ile dostaniesz za swoje mieszkanie, dom albo działkę w Warszawie. Wycena jest bezpłatna i bez zobowiązań.">
+<meta name="robots" content="noindex, follow">
+<link rel="preload" href="fonts/league-spartan-latin-ext.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/league-spartan-latin.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"League Spartan";src:url(fonts/league-spartan-latin-ext.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F,U+20A0-20C0}
+@font-face{font-family:"League Spartan";src:url(fonts/league-spartan-latin.woff2) format("woff2");font-weight:100 900;font-display:swap;unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+2000-206F,U+20AC,U+2122,U+2212}
+:root{--granat:#0e1b3d;--granat-2:#1b2e5c;--zloto:#c9a24b;--zloto-j:#ddb85f;--zloto-c:#7d6015;--krem:#faf8f1;--linia:#e2dbc6;--tekst:#1a2038;--szary:#555c70;--blad:#b3261e}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font:400 18px/1.5 "League Spartan",Arial,sans-serif;color:var(--tekst);background:#fff;overflow-x:hidden}
+img{display:block;max-width:100%;height:auto}
+button,input{font:inherit;color:inherit}
+a{color:inherit}
+h1,h2,h3{line-height:1.12;text-wrap:balance;letter-spacing:-.01em}
+h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;color:var(--granat)}
+.w{width:min(1120px,100% - 32px);margin-inline:auto}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--zloto);outline-offset:3px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:12px 28px;border:0;border-radius:12px;background:var(--zloto);color:var(--granat);font-weight:700;font-size:20px;line-height:1.1;text-decoration:none;cursor:pointer;transition:background .15s}
+.btn:hover{background:var(--zloto-j)}
+
+/* 1. góra z wyceną */
+.gora{background:var(--granat);color:#fff;padding-bottom:36px}
+.pasek{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 0}
+.pasek img{width:84px;height:auto}
+.pasek-p{display:flex;align-items:center;gap:12px}
+.pasek a:not(.btn){display:inline-flex;align-items:center;gap:6px;min-height:44px;font-weight:600;text-decoration:none;white-space:nowrap}
+.pasek .btn{min-height:44px;padding:6px 12px;border-radius:10px;font-size:15px;line-height:1.05;text-align:center;width:min-content}
+@media(max-width:374px){.pasek a:not(.btn) svg{display:none}.pasek-p{gap:9px}.pasek .btn{padding:6px 9px}}
+.pasek svg,.dzwon svg{width:20px;height:20px;fill:none;stroke:var(--zloto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+h1{font-size:clamp(29px,5vw,54px);font-weight:700;line-height:1.3;margin-top:22px}
+.kreska{position:relative;display:inline-block;white-space:nowrap}
+.kreska svg{position:absolute;left:-2%;bottom:-.07em;width:104%;height:.2em;overflow:visible;pointer-events:none;animation:rysuj .7s .35s ease-out both}
+.kreska path{fill:none;stroke:#ff3b30;stroke-width:.075em;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+@keyframes rysuj{from{clip-path:inset(-20px 100% -20px -5px)}to{clip-path:inset(-20px -5px -20px -5px)}}
+.pod{text-wrap:pretty;margin-top:16px;color:#d9deec;max-width:34em}
+.pod mark{display:inline-block;padding:1px 8px 0;border-radius:6px;background:var(--zloto);color:var(--granat);font-weight:700;white-space:nowrap}
+.kto{display:flex;align-items:center;gap:14px;margin:24px 0 28px}
+.kto img{width:62px;height:62px;border-radius:50%;border:2px solid var(--zloto);object-fit:cover}
+.kto b{display:block;font-weight:600;line-height:1.25}
+.ocena{display:inline-flex;align-items:center;gap:6px;margin-top:7px;padding:5px 11px;border-radius:999px;background:#fff;color:#3c4043;font:400 14px/1.2 Roboto,Arial,sans-serif;white-space:nowrap}
+.ocena b{font-weight:700;font-size:15px;color:#1f1f1f}.ocena .gw{font-size:15px;letter-spacing:0}.ocena .ile{font-size:14px;color:#5e5e5e}
+.google{width:56px;height:18px;flex:none;display:block;transform:translateY(1px)}
+@media(max-width:359px){.ocena .ile{display:none}}
+.g{width:22px;height:22px;flex:none;display:block}
+.gw,.ocena .gw{color:#fbbc04;letter-spacing:1px}
+.duze{display:none}
+
+/* formularz */
+.karta{background:#fff;color:var(--tekst);border-radius:18px;padding:20px 18px 18px}
+#wyceniarka,#karta-gora{scroll-margin-top:14px}
+.wyceniarka{min-height:440px;border-radius:18px;background:#fff;color:var(--tekst)}
+.karta-g{display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.karta-g strong{font-size:22px;color:var(--granat);line-height:1.15}
+.karta-g span{font-size:16px;color:var(--szary);white-space:nowrap}
+.postep{height:5px;border-radius:5px;background:var(--linia);margin:10px 0 16px;overflow:hidden}
+.postep i{display:block;height:100%;width:33.33%;background:var(--zloto);border-radius:5px;transition:width .25s}
+fieldset{border:0;padding:0;min-width:0}
+legend,.pyt{font-weight:600;font-size:20px;line-height:1.2;margin-bottom:12px;padding:0;color:var(--granat)}
+.kafle{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.kafle.jeden{grid-template-columns:1fr}
+.kafel{min-height:60px;padding:10px 12px;border:2px solid var(--linia);border-radius:12px;background:var(--krem);font-weight:600;font-size:18px;line-height:1.15;cursor:pointer;transition:border-color .15s,background .15s}
+.kafel:hover,.kafel[aria-pressed=true]{border-color:var(--zloto);background:#fff6de}
+.wroc{margin-top:8px;min-height:44px;padding:0 4px;border:0;background:none;color:var(--szary);font-size:16px;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+.form-group{margin-bottom:12px}
+.form-group>label:not(.zgoda){display:block;font-weight:600;font-size:17px;margin-bottom:4px}
+.form-group input[type=text],.form-group input[type=tel],.form-group input[type=email]{width:100%;height:56px;padding:0 14px;border:2px solid #b9b7ab;border-radius:12px;background:#fff;font-size:19px}
+.form-group input:focus{border-color:var(--granat);outline:none}
+.form-group.error input{border-color:var(--blad)}
+.error-message{display:block;color:var(--blad);font-size:16px;margin-top:4px}
+.zgoda{display:grid;grid-template-columns:26px 1fr;gap:10px;font-size:15px;line-height:1.35;color:var(--szary);cursor:pointer}
+.zgoda input{width:24px;height:24px;accent-color:var(--granat)}
+.karta .btn{width:100%}
+.nota{margin-top:10px;text-align:center;font-size:16px;color:var(--szary)}
+.honey-field{position:absolute;left:-9999px}
+.form-message{padding:18px;border-radius:12px;background:var(--krem);font-size:19px}
+.form-message b{display:block;font-size:24px;line-height:1.15;color:var(--granat);margin-bottom:6px}
+.form-message--error{background:#fdeceb;color:var(--blad);margin-top:12px;font-size:17px}
+
+/* 2. opinie */
+.opinie{padding:44px 0 40px;background:var(--krem);overflow:hidden}
+.op-g{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:8px 24px;margin-bottom:22px}
+.stop{min-height:44px;padding:0 16px;border:1px solid #b9b7ab;border-radius:999px;background:#fff;font-size:16px;cursor:pointer}
+.rzad{display:flex;width:max-content;animation:lewo 80s linear infinite}
+.rzad+.rzad{margin-top:14px;animation-name:prawo;animation-duration:90s}
+.rzad:hover,.rzad:focus-within,.opinie.stoi .rzad{animation-play-state:paused}
+.zestaw{display:flex;gap:14px;padding-right:14px}
+@keyframes lewo{to{transform:translateX(-50%)}}
+@keyframes prawo{from{transform:translateX(-50%)}to{transform:none}}
+.podsum{display:flex;align-items:center;gap:8px;margin-top:8px;font:400 17px/1.3 Roboto,Arial,sans-serif;color:#5e5e5e}
+.podsum b{font-size:22px;font-weight:500;color:#1f1f1f}.podsum .gw{font-size:20px}.podsum .google{width:80px;height:26px;transform:translateY(2px)}
+.op{display:flex;flex-direction:column;width:300px;padding:16px;border:1px solid #dadce0;border-radius:12px;background:#fff;color:#1f1f1f;font:400 16px/1.45 Roboto,Arial,sans-serif;text-align:left;cursor:pointer}
+.op-k{display:flex;align-items:center;gap:12px}
+.op-k .g{margin-left:auto;align-self:flex-start}
+.op-k b{display:block;font-weight:500;font-size:16px;line-height:1.3}
+.op-k small{font-size:14px;color:#5e5e5e}
+.aw{display:grid;place-items:center;width:40px;height:40px;border-radius:50%;flex:none;color:#fff;font-size:19px;object-fit:cover}
+.op .gw{margin:10px 0 4px;font-size:18px;line-height:1.2}
+.op p{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;white-space:pre-line}
+.op .wiecej{color:#1a73e8;margin-top:4px}
+#okno{font-family:Roboto,Arial,sans-serif;font-size:17px}
+#okno .gw{display:block;margin-top:12px}
+.srodek{text-align:center;margin-top:26px}
+dialog{width:min(560px,calc(100% - 32px));max-height:80vh;margin:auto;padding:24px;border:0;border-radius:16px;color:var(--tekst)}
+dialog::backdrop{background:rgba(5,13,36,.65)}
+dialog p{white-space:pre-line;margin:8px 0 14px}
+dialog .btn{width:100%;margin-top:18px}
+
+/* 3. sytuacje */
+.syt{padding:52px 0}
+.syt ul{list-style:none;padding:0;margin:26px 0 0;display:grid;gap:26px}
+.syt li{display:grid;grid-template-columns:52px 1fr;gap:16px;align-items:start}
+.syt li svg{width:52px;height:52px;padding:12px;border-radius:14px;background:var(--granat);fill:none;stroke:var(--zloto-j);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.syt h3{font-size:21px;font-weight:600;line-height:1.2;color:var(--granat);margin-bottom:5px}
+.syt p{text-wrap:pretty}
+.syt-d{margin-top:30px}
+.syt-d p{margin-bottom:18px}
+.syt-d p a{display:inline-block;padding:8px 0;font-weight:700;color:var(--granat);white-space:nowrap}
+
+/* 4. Mirosław i film */
+.mirek{padding:52px 0;background:var(--krem)}
+.mirek .w{display:grid;gap:28px}
+.film{position:relative;border-radius:18px;overflow:hidden;background:var(--granat);aspect-ratio:4/5;max-width:440px;width:100%;margin-inline:auto}
+.film img,.film video,.film iframe{width:100%;height:100%;object-fit:cover;border:0;display:block}
+.graj{position:absolute;inset:0;width:100%;border:0;background:linear-gradient(transparent 45%,rgba(5,13,36,.82));color:#fff;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:12px;padding:22px;font-weight:600;font-size:20px;line-height:1.2;cursor:pointer}
+.graj i{position:absolute;top:50%;left:50%;translate:-50% -50%;display:grid;place-items:center;width:88px;height:88px;box-shadow:0 6px 26px rgba(5,13,36,.45);border-radius:50%;background:var(--zloto)}
+.graj i::before{content:"";border-left:24px solid var(--granat);border-block:15px solid transparent;margin-left:6px}
+.mirek h2+p{margin-top:12px;max-width:34em}
+.obiet{list-style:none;padding:0;margin:22px 0 26px;border-top:1px solid var(--linia)}
+.obiet li{padding:15px 0;border-bottom:1px solid var(--linia)}
+.obiet b{display:block;font-size:21px;line-height:1.2;color:var(--granat);margin-bottom:3px}
+
+/* 5. sprzedane */
+.sprzedane{padding:48px 0}
+.domy{display:grid;grid-template-columns:1fr 1fr;gap:20px 12px;margin:22px 0 0;padding:0 0 28px;list-style:none}
+.domy li:nth-child(even){transform:translateY(28px)}
+.domy img{width:100%;aspect-ratio:8/9;object-fit:cover}
+.dom{position:relative;border-radius:14px;overflow:hidden}
+.dom b{position:absolute;inset:auto 0 0;padding:46px 12px 11px;background:linear-gradient(transparent,rgba(5,13,36,.88) 65%);color:#fff;font-size:22px;line-height:1.1;white-space:nowrap}
+.domy span{display:block;margin-top:10px;font-size:16px;line-height:1.3;color:var(--szary)}
+.domy em{font-style:normal;font-weight:600;color:var(--zloto-c)}
+
+/* 7. dół */
+.dol{background:var(--granat);color:#fff;padding:48px 0 40px}
+.dol h2{color:#fff}
+.dol .pod{margin-bottom:22px}
+.dol-kto{display:flex;align-items:center;gap:18px;margin-bottom:26px}
+.dol-kto img{width:104px;height:125px;object-fit:cover;border-radius:14px;border:2px solid var(--zloto)}
+.dol-kto b{display:block;font-size:20px;line-height:1.2}
+.dzwon{display:inline-flex;align-items:center;gap:10px;min-height:48px;font-size:22px;font-weight:700;text-decoration:none}
+footer{background:#050d24;color:#b9c0d4;font-size:16px;padding:22px 0 100px}
+footer .w{display:flex;flex-wrap:wrap;gap:6px 24px}
+
+/* pasek na telefonie */
+.przyklejony{position:fixed;inset:auto 0 0;z-index:5;display:flex;gap:10px;padding:10px 12px calc(10px + env(safe-area-inset-bottom));background:#fff;box-shadow:0 -4px 18px rgba(5,13,36,.16);transform:translateY(110%);visibility:hidden;transition:transform .2s,visibility .2s}
+.przyklejony.widac{transform:none;visibility:visible}
+.przyklejony .btn{flex:1;min-height:54px;padding:8px 14px}
+.przyklejony .tel{flex:0 0 58px;background:var(--granat)}
+.przyklejony svg{width:24px;height:24px;fill:none;stroke:#fff;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+@media (min-width:900px){
+  .gora{padding-bottom:64px}
+  .gora-s{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto 1fr;gap:0 56px;align-items:start;padding-top:20px}
+  .gora-s .karta,.gora-s .wyceniarka{grid-column:2;grid-row:1/3}
+  .kto{display:none}
+  h1{font-size:46px;line-height:1.25;margin-top:14px}
+  .duze{display:block;position:relative;margin-top:24px;border-radius:18px;overflow:hidden}
+  .duze img{width:100%;aspect-ratio:6/5;object-fit:cover;object-position:50% 22%}
+  .duze figcaption{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:70px 22px 20px;background:linear-gradient(transparent,rgba(5,13,36,.88) 62%)}
+  .duze figcaption>b{font-size:24px;font-weight:700;line-height:1.15}
+  .karta{padding:30px 30px 26px}
+  .pasek img{width:110px}
+  .pasek-p{gap:24px}
+  .pasek a:not(.btn){gap:8px;font-size:20px}
+  .pasek .btn{width:auto;min-height:50px;padding:10px 24px;font-size:19px}
+  .op{width:350px}
+  .opinie,.syt,.mirek,.sprzedane,.dol{padding-block:76px}
+  .syt .w{display:grid;grid-template-columns:.8fr 1.2fr;grid-template-rows:auto 1fr;gap:26px 72px}
+  .syt ul{grid-column:2;grid-row:1/3;margin:0;gap:32px}
+  .syt-d{margin:0}
+  .mirek .w{grid-template-columns:560px 1fr;gap:72px;align-items:center}
+  .film{max-width:none}
+  .graj{font-size:26px;padding:30px}
+  .graj i{width:112px;height:112px}
+  .graj i::before{border-left-width:31px;border-block-width:19px}
+  .domy{grid-template-columns:repeat(3,1fr);gap:36px 28px}
+  .domy li:nth-child(even){transform:none}
+  .domy li:nth-child(3n+2){transform:translateY(28px)}
+  .dom b{font-size:32px;padding:70px 20px 18px}.domy span{font-size:18px}
+  .dol .w{display:grid;grid-template-columns:1fr 505px;gap:64px;align-items:center}
+  .dol-kto{gap:24px;margin:8px 0 0}
+  .dol-kto img{width:150px;height:180px}
+  .dol-kto b{font-size:24px}
+  .dzwon{font-size:28px}
+  .przyklejony{display:none}
+  footer{padding-bottom:22px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .kreska svg{animation:none}
+  .rzad{animation:none;width:auto;overflow-x:auto}
+  .rzad .kopia,.stop{display:none}
+}
+.podg{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;padding:6px 10px;background:#fff3c4;color:#1a2038;font-size:15px;line-height:1.25}
+.podg button{min-height:44px;min-width:44px;padding:0 12px;border:1px solid #8a7a3a;border-radius:8px;background:#fff;cursor:pointer}
+/*TEL*/
+.podg button[aria-pressed=true]{background:#0e1b3d;color:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="g" viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></symbol><symbol id="google" viewBox="0 0 74 24"><path fill="#4285F4" d="M9.24 8.19v2.46h5.88c-.18 1.38-.64 2.39-1.34 3.1-.86.86-2.2 1.8-4.54 1.8-3.62 0-6.45-2.92-6.45-6.54s2.83-6.54 6.45-6.54c1.95 0 3.38.77 4.43 1.76L15.4 2.5C13.94 1.08 11.98 0 9.24 0 4.28 0 .11 4.04.11 9s4.17 9 9.13 9c2.68 0 4.7-.88 6.28-2.52 1.62-1.62 2.13-3.91 2.13-5.75 0-.57-.04-1.1-.13-1.54H9.24z"/><path fill="#EA4335" d="M25 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.46 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z"/><path fill="#4285F4" d="M53.58 7.49h-.09c-.57-.68-1.67-1.3-3.06-1.3C47.53 6.19 45 8.72 45 12c0 3.26 2.53 5.81 5.43 5.81 1.39 0 2.49-.62 3.06-1.32h.09v.81c0 2.22-1.19 3.41-3.1 3.41-1.56 0-2.53-1.12-2.93-2.07l-2.22.92c.64 1.54 2.33 3.43 5.15 3.43 2.99 0 5.52-1.76 5.52-6.05V6.49h-2.42v1zm-2.93 8.03c-1.76 0-3.1-1.5-3.1-3.52 0-2.05 1.34-3.52 3.1-3.52 1.74 0 3.1 1.5 3.1 3.54.01 2.03-1.36 3.5-3.1 3.5z"/><path fill="#FBBC05" d="M38 6.19c-3.21 0-5.83 2.44-5.83 5.81 0 3.34 2.62 5.81 5.83 5.81s5.83-2.46 5.83-5.81c0-3.37-2.62-5.81-5.83-5.81zm0 9.33c-1.76 0-3.28-1.45-3.28-3.52 0-2.09 1.52-3.52 3.28-3.52s3.28 1.43 3.28 3.52c0 2.07-1.52 3.52-3.28 3.52z"/><path fill="#34A853" d="M58 .24h2.51v17.57H58z"/><path fill="#EA4335" d="M68.26 15.52c-1.3 0-2.22-.59-2.82-1.76l7.77-3.21-.26-.66c-.48-1.3-1.96-3.7-4.97-3.7-2.99 0-5.48 2.35-5.48 5.81 0 3.26 2.46 5.81 5.76 5.81 2.66 0 4.2-1.63 4.84-2.57l-1.98-1.32c-.66.96-1.56 1.6-2.86 1.6zm-.18-7.15c1.03 0 1.91.53 2.2 1.28l-5.25 2.17c0-2.44 1.73-3.45 3.05-3.45z"/></symbol></svg>
+
+<div class="podg"><span>Podgląd do oceny, kwota wyceny jest przykładowa</span><span>Hasło:</span><button type="button" data-v="a" aria-label="Hasło A">A</button><button type="button" data-v="b" aria-label="Hasło B">B</button><button type="button" data-v="c" aria-label="Hasło C">C</button><!--TEL--></div>
+<!-- 1. HASŁO + WYCENA -->
+<header class="gora" id="wycena">
+  <div class="w">
+    <div class="pasek">
+      <img src="img/logo.webp" width="300" height="170" alt="Mirosław Doliński, agent nieruchomości">
+      <div class="pasek-p">
+        <a href="tel:+48691847870"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>691 847 870</a>
+        <a class="btn" href="#wycena" data-do>Darmowa wycena</a>
+      </div>
+    </div>
+    <div class="gora-s">
+      <div>
+        <h1 id="haslo">Ile dziś dostaniesz za swoją nieruchomość w Warszawie?</h1>
+        <p class="pod" id="podhaslo">Zrobię <mark>bezpłatną wycenę</mark> na podstawie cen, które kupujący naprawdę zapłacili w Twojej okolicy.</p>
+        <div class="kto">
+          <img src="img/miroslaw-twarz.webp" width="176" height="176" alt="">
+          <div><b>Agent Mirosław Doliński</b><span class="ocena"><svg class="google" viewBox="0 0 74 24" role="img" aria-label="Google"><use href="#google"/></svg><b>5,0</b> <span class="gw" aria-hidden="true">★★★★★</span> <span class="ile">36 opinii</span></span></div>
+        </div>
+      </div>
+      <div class="karta" id="karta-gora" data-formularz="gora"></div>
+      <div class="wyceniarka" id="wyceniarka" hidden></div>
+      <figure class="duze">
+        <img src="img/miroslaw-hero.webp" width="800" height="800" alt="Mirosław Doliński na tle Warszawy" loading="lazy">
+        <figcaption><b>Agent Mirosław Doliński</b><span class="ocena"><svg class="google" viewBox="0 0 74 24" role="img" aria-label="Google"><use href="#google"/></svg><b>5,0</b> <span class="gw" aria-hidden="true">★★★★★</span> <span class="ile">36 opinii</span></span></figcaption>
+      </figure>
+    </div>
+  </div>
+</header>
+
+<main>
+<!-- 2. OPINIE: dwa rzędy, górny w lewo, dolny w prawo -->
+<section class="opinie" id="opinie">
+  <div class="w op-g">
+    <div>
+      <h2>Co piszą o mnie klienci</h2>
+      <p class="podsum"><svg class="google" viewBox="0 0 74 24" role="img" aria-label="Google"><use href="#google"/></svg><b>5,0</b> <span class="gw" role="img" aria-label="5 gwiazdek na 5">★★★★★</span> <span>36 opinii</span></p>
+    </div>
+    <button class="stop" type="button" aria-pressed="false">Zatrzymaj</button>
+  </div>
+  <div class="rzad" data-rzad="0"></div>
+  <div class="rzad" data-rzad="1"></div>
+  <div class="w srodek"><a class="btn" href="#wycena" data-cta>Poproś o bezpłatną wycenę</a></div>
+</section>
+
+<!-- 3. SYTUACJE SPRZEDAJĄCYCH -->
+<section class="syt" id="sytuacje">
+  <div class="w">
+    <div class="syt-g">
+      <h2>Najczęściej pomagam osobom w takich sytuacjach</h2>
+    </div>
+    <ul>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M10.5 18.5h3"/><path d="m10 8 4 4m0-4-4 4"/></svg><div><h3>Ogłoszenie wisi, a telefon milczy</h3><p>Sprzedajesz na własną rękę i nic się nie dzieje? Sprawdzę cenę, zdjęcia i opis, a potem powiem, co bym zmienił.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11 12 4l9 7"/><path d="M5.5 9.5V20h13V9.5"/><path d="M12 17c-2-1.4-3-2.4-3-3.6a1.6 1.6 0 0 1 3-.8 1.6 1.6 0 0 1 3 .8c0 1.2-1 2.2-3 3.6z"/></svg><div><h3>Mieszkanie albo dom po babci, dziadku, rodzicach</h3><p>Spadek, dokumenty i nie wiadomo, od czego zacząć. Powiem, jakie papiery są potrzebne, i pomogę je zebrać.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h15m-4-4 4 4-4 4"/><path d="M20 16H5m4-4-4 4 4 4"/></svg><div><h3>Zmieniasz mieszkanie na większe albo mniejsze</h3><p>Policzymy, ile zostanie Ci na nowe, i ustalimy, co zrobić najpierw: sprzedać czy kupić.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="7.5" r="3.2"/><path d="M2.5 20c0-3.6 2.6-6 6-6s6 2.4 6 6"/><circle cx="17" cy="9" r="2.4"/><path d="M16.5 14.2c2.9 0 5 2 5 5"/></svg><div><h3>Pomagasz rodzicom w sprzedaży</h3><p>Spokojnie wytłumaczę wszystko i im, i Tobie. Dokumentów i terminów pilnuję ja.</p></div></li>
+      <li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="8.5" r="1.3"/></svg><div><h3>Na razie chcesz tylko znać cenę</h3><p>Albo porównać ją z wyceną, którą już masz. Wycena jest bezpłatna i do niczego Cię nie zobowiązuje.</p></div></li>
+    </ul>
+    <div class="syt-d">
+      <p>U Ciebie jest jeszcze inaczej? Zadzwoń i opowiedz: <a href="tel:+48691847870">691 847 870</a></p>
+      <a class="btn" href="#wycena" data-cta>Wyceń swoją nieruchomość</a>
+    </div>
+  </div>
+</section>
+
+<!-- 4. MIROSŁAW + MIEJSCE NA FILM -->
+<section class="mirek" id="mirek">
+  <div class="w">
+    <div class="film" id="film"><img src="img/miroslaw-plan.webp" width="1024" height="1280" loading="lazy" alt="Mirosław Doliński pokazuje rzut mieszkania"></div>
+    <div>
+      <h2>Od wyceny do notariusza rozmawiasz tylko ze mną</h2>
+      <p>Sam wyceniam, sam pokazuję nieruchomość kupującym i sam jadę z Tobą do notariusza. Mam za sobą ponad 250 transakcji w Warszawie.</p>
+      <ul class="obiet">
+        <li><b>Prowizję płacisz dopiero po akcie</b>Nie biorę zaliczek. Jeśli nie sprzedam, nie płacisz nic.</li>
+        <li><b>Zdjęcia i ogłoszenia na mój koszt</b>Sesja, film i płatne ogłoszenia na 6 portalach.</li>
+        <li><b>Bez ciekawskich na oględzinach</b>Zanim kogoś przyprowadzę, sprawdzam, czy stać go na zakup.</li>
+      </ul>
+      <a class="btn" href="#wycena" data-cta>Poproś o bezpłatną wycenę</a>
+    </div>
+  </div>
+</section>
+
+<!-- 5. SPRZEDANE: cena i liczba dni -->
+<section class="sprzedane" id="sprzedane">
+  <div class="w">
+    <h2>Ostatnio sprzedane</h2>
+    <ul class="domy">
+      <li><div class="dom"><img src="img/sprzedane/tanskiego-5.webp" width="640" height="720" loading="lazy" alt=""><b>630 000 zł</b></div><span>Mieszkanie, ul.&nbsp;Tańskiego</span><em>sprzedane w&nbsp;35&nbsp;dni</em></li>
+      <li><div class="dom"><img src="img/sprzedane/pawinskiego-12.webp" width="640" height="720" loading="lazy" alt=""><b>830 000 zł</b></div><span>Mieszkanie, ul.&nbsp;Pawińskiego</span><em>sprzedane w&nbsp;60&nbsp;dni</em></li>
+      <li><div class="dom"><img src="img/sprzedane/zagloby-9.webp" width="640" height="720" loading="lazy" alt=""><b>710 000 zł</b></div><span>Mieszkanie, ul.&nbsp;Zagłoby</span><em>sprzedane w&nbsp;30&nbsp;dni</em></li>
+      <li><div class="dom"><img src="img/sprzedane/rynkowa.webp" width="640" height="720" loading="lazy" alt=""><b>1 900 000 zł</b></div><span>Dom, ul.&nbsp;Rynkowa</span><em>sprzedane w&nbsp;70&nbsp;dni</em></li>
+      <li><div class="dom"><img src="img/sprzedane/posag-7-panien.webp" width="640" height="720" loading="lazy" alt=""><b>1 200 000 zł</b></div><span>Mieszkanie, ul.&nbsp;Posag 7 Panien</span><em>sprzedane w&nbsp;40&nbsp;dni</em></li>
+      <li><div class="dom"><img src="img/sprzedane/wapowskiego-2.webp" width="640" height="720" loading="lazy" alt=""><b>470 000 zł</b></div><span>Mieszkanie, ul.&nbsp;Wapowskiego</span><em>sprzedane w&nbsp;25&nbsp;dni</em></li>
+    </ul>
+  </div>
+</section>
+
+<!-- 6. DRUGIE OPINIE: inne osoby niż wyżej -->
+<section class="opinie" id="opinie-2">
+  <div class="w op-g">
+    <div>
+      <h2>Jeszcze kilka opinii z Google</h2>
+      <p class="podsum"><svg class="google" viewBox="0 0 74 24" role="img" aria-label="Google"><use href="#google"/></svg><b>5,0</b> <span class="gw" role="img" aria-label="5 gwiazdek na 5">★★★★★</span> <span>36 opinii</span></p>
+    </div>
+    <button class="stop" type="button" aria-pressed="false">Zatrzymaj</button>
+  </div>
+  <div class="rzad" data-rzad="2"></div>
+  <div class="rzad" data-rzad="3"></div>
+</section>
+
+<!-- 7. WYCENIARKA JESZCZE RAZ -->
+<section class="dol" id="wycena-dol">
+  <div class="w">
+    <div>
+      <h2>Sprawdź, ile jest warta Twoja nieruchomość</h2>
+      <p class="pod">Zrób bezpłatną wycenę tutaj. Wolisz od razu porozmawiać? Zadzwoń.</p>
+      <div class="dol-kto">
+        <img src="img/miroslaw-telefon.webp" width="300" height="360" loading="lazy" alt="Mirosław Doliński rozmawia przez telefon">
+        <div><b>Mirosław Doliński</b><a class="dzwon" href="tel:+48691847870"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg>691 847 870</a></div>
+      </div>
+    </div>
+    <div class="karta" data-formularz="dol"></div>
+    <div class="wyceniarka" id="wyceniarka-dol" hidden></div>
+  </div>
+</section>
+</main>
+
+<footer><div class="w"><span>Agencja Nieruchomości Mirosław Doliński, Zagłoby 7, 02-495 Warszawa</span><a href="https://sprzedaj-miroslawdolinski.pl/polityka-prywatnosci/" target="_blank" rel="noopener">Polityka prywatności</a></div></footer>
+
+<div class="przyklejony" id="przyklejony">
+  <a class="btn" href="#wycena">Bezpłatna wycena</a>
+  <a class="btn tel" href="tel:+48691847870" aria-label="Zadzwoń: 691 847 870"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.5 2.8.7a2 2 0 0 1 1.7 2z"/></svg></a>
+</div>
+
+<dialog id="okno" aria-label="Opinia z Google"><div class="op-k"></div><span class="gw" role="img" aria-label="5 gwiazdek na 5">★★★★★</span><p></p><form method="dialog"><button class="btn">Zamknij</button></form></dialog>
+
+<!-- wzór formularza, skrypt wstawia go u góry i na dole -->
+<template id="formularz">
+  <div class="karta-g"><strong>Bezpłatna wycena</strong><span class="licznik" aria-live="polite">1 z 3</span></div>
+  <div class="postep" aria-hidden="true"><i></i></div>
+  <div class="w-form">
+    <form class="bt-lead-form" novalidate>
+      <div class="honey-field" aria-hidden="true"><input type="text" name="bt_hp_k7" tabindex="-1" autocomplete="off"></div>
+      <input type="hidden" name="form_id"><input type="hidden" name="source" value="meta-wycena">
+      <input type="hidden" name="typ_nieruchomosci"><input type="hidden" name="termin_sprzedazy">
+      <input type="hidden" name="wersja"><input type="hidden" name="opcja"><input type="hidden" name="event_id">
+      <input type="hidden" name="utm_source"><input type="hidden" name="utm_medium"><input type="hidden" name="utm_campaign"><input type="hidden" name="utm_content"><input type="hidden" name="utm_term"><input type="hidden" name="placement"><input type="hidden" name="site"><input type="hidden" name="fbclid">
+
+      <fieldset data-krok="1">
+        <legend>Co chcesz sprzedać?</legend>
+        <div class="kafle" data-pole="typ_nieruchomosci">
+          <button type="button" class="kafel">Mieszkanie</button><button type="button" class="kafel">Dom</button><button type="button" class="kafel">Działka</button><button type="button" class="kafel">Lokal użytkowy</button>
+        </div>
+        <p class="nota">Nic nie płacisz i do niczego się nie zobowiązujesz.</p>
+      </fieldset>
+
+      <fieldset data-krok="2" hidden>
+        <legend>Kiedy planujesz sprzedaż?</legend>
+        <div class="kafle jeden" data-pole="termin_sprzedazy">
+          <button type="button" class="kafel">W ciągu 3 miesięcy</button><button type="button" class="kafel">W ciągu pół roku</button><button type="button" class="kafel">Na razie sprawdzam wartość</button>
+        </div>
+        <button type="button" class="wroc">Wróć</button>
+      </fieldset>
+
+      <fieldset data-krok="3" hidden>
+        <legend>Jak mam się z Tobą skontaktować?</legend>
+        <div class="form-group"><label data-for="imie">Imię</label><input type="text" name="name" autocomplete="given-name" required></div>
+        <div class="form-group"><label data-for="tel">Numer telefonu</label><input type="tel" name="phone" autocomplete="tel" inputmode="tel" required></div>
+        <div class="form-group"><label data-for="mail">E-mail</label><input type="email" name="email" autocomplete="email" inputmode="email" autocapitalize="off" spellcheck="false" required></div>
+        <div class="form-group"><label class="zgoda"><input type="checkbox" name="privacy" value="1" required><span>Wyrażam zgodę na kontakt telefoniczny i mailowy w sprawie wyceny mojej nieruchomości. Zgoda jest dobrowolna i mogę ją wycofać w dowolnym momencie. Zapoznałem(-am) się z <a href="https://sprzedaj-miroslawdolinski.pl/polityka-prywatnosci/" target="_blank" rel="noopener">polityką prywatności</a>.</span></label></div>
+        <!-- TU WSTAWIĆ BLOK TURNSTILE z obecnej strony (div.bt-turnstile[data-bt-turnstile]) -->
+        <button type="submit" class="btn" data-wait="Wysyłanie...">Poproś o wycenę</button>
+        <button type="button" class="wroc">Wróć</button>
+      </fieldset>
+    </form>
+    <div class="form-message form-message--success" role="status" hidden>Dziękuję, mam Twój numer. Oddzwonię tego samego dnia.<br><small>(podgląd: nic nie zostało wysłane)</small></div>
+    <div class="form-message form-message--error" role="alert" hidden></div>
+  </div>
+</template>
+
+<script>
+/* ===== USTAWIENIA: tylko to zmieniamy przy kolejnych klientach i testach ===== */
+// Co stoi na górze i na dole strony: 'wyceniarka' albo 'formularz'. Formularz pojawia się też sam, gdy wyceniarka się nie wczyta.
+const OPCJA = 'wyceniarka';
+// Nazwa widgetu z panelu Adresometru założonego NA DOLIŃSKIEGO (z adresu adresometr.pl/widget/NAZWA.js). Nigdy nazwa innego biura: kontakty poszłyby do niego.
+const WYCENIARKA = '';
+// Film: adres pliku .mp4 albo adres do osadzenia (YouTube/Vimeo embed). Pusty = na stronie w tym miejscu zostaje samo zdjęcie.
+const FILM = '';
+const FILM_PODPIS = 'Posłuchaj, jak skutecznie sprzedaję nieruchomości';
+// Te słowa w haśle dostają czerwoną, odręczną kreskę. Pusty tekst = bez kreski.
+const PODKRESL = 'w Warszawie';
+// Trzy hasła do testu. Słowa między *gwiazdkami* w zdaniu pod hasłem dostają złote tło. Wersję można wymusić adresem: ?v=a, ?v=b, ?v=c
+const WERSJE = {
+  a: ['Ile dziś dostaniesz za swoją nieruchomość w Warszawie?', 'Zrobię *bezpłatną wycenę* na podstawie cen, które kupujący naprawdę zapłacili w Twojej okolicy.'],
+  b: ['Cena z ogłoszenia to nie cena, którą dostaniesz', 'Zacznij od *bezpłatnej wyceny*. Sprawdzisz, za ile naprawdę sprzedają się nieruchomości takie jak Twoja w Warszawie.'],
+  c: ['Sprzedam Twoją nieruchomość w Warszawie, a prowizję zapłacisz dopiero po akcie', 'Zacznij od *bezpłatnej wyceny*. Oddzwonię tego samego dnia i opowiem Ci o Twoich możliwościach.']
+};
+// Zdanie pod hasłem, gdy na górze jest wyceniarka
+const POD_WYCENIARKA = {
+  a: 'Zacznij od *bezpłatnej wyceny*. Podaj adres i metraż, a resztą zajmę się ja.',
+  b: 'Zrób *bezpłatną wycenę* i sprawdź, ile naprawdę możesz dostać za swoją nieruchomość.',
+  c: 'Zacznij od *bezpłatnej wyceny*. Oddzwonię tego samego dnia i opowiem Ci o Twoich możliwościach.'
+};
+// Opinie słowo w słowo z wizytówki Google. Rzędy 1 i 2 stoją pod wyceną, rzędy 3 i 4 (inne osoby) pod sprzedanymi. [imię, data, zdjęcie z profilu albo kolor kółka z inicjałem, pełna treść].
+const OPINIE = [[
+  ['Euzebio C.','październik 2026','#ef6c00','Polecam serdecznie Pana Mirosława. Jest profesjonalistą w swojej dziedzinie. Pomógł mi sprzedać dom w bardzo dobrej cenie.\nDoskonale zna rynek nieruchomości w Ursusie i okolicach.'],
+  ['Karolina Z.','październik 2026','#1e88e5','Pan Mirosław Doliński to agent godny polecenia. Transakcja sprzedaży przebiegła błyskawicznie, a pomoc przy dokumentach i formalnościach była nieoceniona. Pełen profesjonalizm od A do Z. Polecam!'],
+  ['Adam M.','czerwiec 2026','img/opinie/adam-m.webp','Pan Mirosław jest po prostu profesjonalistą. Przede wszystkim skuteczny. A do tego zaangażowany i miły. Nie stosuje pressingu, więc bardzo komfortowo się z Nim współpracuje. Zdecydowanie polecam.'],
+  ['M. M.','październik 2025','img/opinie/m-m.webp','Z całego serca polecam Agencję Nieruchomości Mirosław Doliński w Warszawie, dzielnica Ursus. Profesjonalna obsługa, indywidualne podejście do klienta i ogromna wiedza na temat lokalnego rynku nieruchomości w Ursusie i całej Warszawie. Pan Mirosław Doliński to doświadczony pośrednik nieruchomości, który pomógł mi bezpiecznie i sprawnie przejść przez proces sprzedaży mieszkania w Ursusie.\nDzięki wsparciu agenta udało się szybko znaleźć kupca, a wszystkie formalności zostały dopilnowane na najwyższym poziomie. Jeśli szukasz agencji nieruchomości w Warszawie, a szczególnie w Ursusie, to naprawdę warto skorzystać z usług biura Mirosław Doliński Nieruchomości. Pomoc w zakupie, sprzedaży i wynajmie nieruchomości – wszystko w jednym miejscu. Polecam każdemu, kto szuka rzetelnego i skutecznego pośrednika nieruchomości w Ursusie!'],
+  ['Antoni O.','październik 2025','#43a047','Miałem przyjemność współpracować z agencją Mirosława Dolińskiego przy sprzedaży mieszkania w Warszawie i mogę z pełnym przekonaniem polecić ich usługi. Profesjonalne podejście, bardzo dobra komunikacja i ogromne zaangażowanie sprawiły, że cały proces przebiegł sprawnie i bezstresowo. Pan Mirosław posiada dużą wiedzę o rynku nieruchomości i potrafi doradzić na każdym etapie transakcji. Cenię sobie również transparentność i uczciwość, co w tej branży jest nie do przecenienia. Zdecydowanie polecam!'],
+  ['Malgosia','czerwiec 2026','img/opinie/malgosia.webp','Polecam uslugi pana Miroslawa Dolinskiego. Caly proses sprzedazy mieszkania przebiegl szybko i sprawnie. Oferta i prezentacja zostala wykonana profesjonalnie , takze formalnosci u notariusza.\nJak najbardziej rekomenduje wspolprace z panem Dolinskim.']
+],[
+  ['Wiktor W.','czerwiec 2026','img/opinie/wiktor-w.webp','Polecam Pana Mirosława, Ursus zna jak własną kieszeń.\nProfesjonalne podejście i wsparcie na każdym etapie oraz bardzo pozytywny człowiek. :)'],
+  ['Rafał K.','wrzesień 2026','img/opinie/rafal-k.webp','Jeżeli szukasz skutecznego agenta nieruchomości, to zadzwoń do Mirosława, który profesjonalnie zajmie się całym procesem sprzedaży Twojej nieruchomości.\nPolecam'],
+  ['Karol K.','czerwiec 2026','img/opinie/karol-k.webp','Ze współpracy z Panem Dolińskim mam same pozytywne wrażenia. Jest zawsze do dyspozycji, potrafi znaleźć rozwiązanie z niestandardowej sytuacji, fachowiec. Przede wszystkim miły, sympatyczny człowiek z indywidualnym podejściem do klienta. Polecam serdecznie Agencję Pana Mirosława Dolińskiego.'],
+  ['Krzysztof K.','październik 2025','#6d4c41','Pan Mirosław Doliński to profesjonalista w każdym calu i doskonale zna rynek nieruchomości w Ursusie.'],
+  ['Robert Z.','styczeń 2026','img/opinie/robert-z.webp','Serdecznie polecam usługi Mirosława Dolińskiego jako agenta nieruchomości w Warszawie, szczególnie w dzielnicy Ursus. Profesjonalizm, zaangażowanie i znajomość lokalnego rynku sprawiają, że każda transakcja przebiega sprawnie i bezproblemowo. Gorąco polecam każdemu, kto szuka wsparcia przy kupnie lub sprzedaży nieruchomości w Ursusie! To jeden z nielicznych pośredników, który naprawdę się stara i każdorazowo jest w pełni zdeterminowany, by doprowadzić do zawarcia transakcji.'],
+  ['Magda G.','wrzesień 2026','img/opinie/magda-g.webp','Polecam Pana Mirosława. Profesjonalny agent z dużym doświadczeniem i kulturą osobistą.']
+],[
+  ['Małgorzata S.','sierpień 2026','img/opinie/malgorzata-s.webp','Pan Mirosław to przede wszystkim jeden z najskuteczniejszych agentów, jakich spotkałam. Finalizuje bezpiecznie i szybko nawet wymagające transakcje, a to, co jest równie ważne - współpracuje z innymi agentami dla dobra swoich Klientów. Chcesz szybko i dobrze sprzedać swoją nieruchomość? To już wiesz z Kim - tylko z Panem Mirosławem Dolińskim'],
+  ['MrJacgard','październik 2025','img/opinie/mrjacgard.webp','Pan Mirosław jest świetnym agentem i bardzo miłym człowiekiem. Rzadki przykład połączenia profesjonalizmu i serdecznego podejścia do innych. Współpraca z Nim to czysta przyjemność'],
+  ['Robert R.','kwiecień 2026','img/opinie/robert-r.webp','Bardzo dobry rdzenny warszawski agent nieruchomości . Pełen profesjonalizm , kultura która przekłada się wraz z doświadczeniem na pracę z klientami . Wybieraj zawsze najlepszego w swoim regionie .'],
+  ['Paweł D.','październik 2025','img/opinie/pawel-d.webp','Współpraca z panem Mirosławem na najwyższym poziomie. Profesjonalne i bardzo miłe podejście do klienta. Dziękuję i polecam'],
+  ['Marek','październik 2025','img/opinie/marek.webp','Kompetentny pośrednik. Duża wiedza, chętnie doradza. Polecam Marek'],
+  ['Damian W.','lipiec 2026','img/opinie/damian-w.webp','Bardzo polecamy Agencję Nieruchomości pana Mirosława Dolińskiego.']
+],[
+  ['Filip P.','luty 2026','img/opinie/filip-p.webp','Z pełnym przekonaniem polecam Agencja Nieruchomości Mirosław Doliński Warszawa Ursus! Jeśli szukasz sprawdzonego i skutecznego biura nieruchomości w Warszawie Ursus, to jest najlepszy wybór. Pełen profesjonalizm, świetna znajomość lokalnego rynku nieruchomości w Ursusie oraz indywidualne podejście do klienta sprawiają, że sprzedaż i zakup mieszkania przebiegają szybko, bezpiecznie i bez stresu. Pan Mirosław Doliński zapewnia kompleksową obsługę – od wyceny nieruchomości w Warszawie Ursus, przez przygotowanie oferty i profesjonalną prezentację mieszkania, aż po finalizację transakcji u notariusza. Doskonały kontakt, pełne zaangażowanie oraz skuteczność w pozyskiwaniu klientów to ogromne atuty tej agencji nieruchomości w Warszawie. Jeśli interesuje Cię sprzedaż mieszkania w Ursusie, zakup mieszkania w Warszawie lub bezpieczna transakcja nieruchomości – zdecydowanie polecam Agencję Nieruchomości Mirosław Doliński. Najlepsze biuro nieruchomości w Ursusie!'],
+  ['Mateusz C.','wrzesień 2026','img/opinie/mateusz-c.webp','Niesamowity agent, wie co robi. Zdecydowanie polecam!'],
+  ['Artur A.','październik 2026','img/opinie/artur-a.webp','Z pełnym przekonaniem mogę polecić Pana Mirka Dolińskiego jako pośrednika nieruchomości. Pan Mirek pomagał mi w zakupie nieruchomości i na każdym etapie współpracy wykazywał się ogromnym profesjonalizmem, fachową wiedzą oraz bardzo dobrą znajomością procedur związanych z transakcją. Pan Mirek był niezwykle pomocny, zaangażowany i zawsze dostępny, gdy pojawiały się pytania lub wątpliwości. Potrafił jasno wyjaśnić wszystkie formalności, zadbał o sprawny przebieg całego procesu i dawał poczucie, że nad wszystkim czuwa osoba naprawdę kompetentna i godna zaufania. Bardzo cenię sobie również jego życzliwość, rzetelność i indywidualne podejście. Dzięki wsparciu Pana Mirka cały proces zakupu nieruchomości przebiegł znacznie spokojniej i sprawniej. Zdecydowanie polecam współpracę z Panem Mirkiem każdemu, kto szuka profesjonalnego, uczciwego i zaangażowanego pośrednika nieruchomości.'],
+  ['Grzegorz','wrzesień 2026','img/opinie/grzegorz.webp','Pan Mirosław agent nieruchomości. Bardzo kompetentna oraz pomocna osoba. Pełen profesjonalizm .'],
+  ['Aneta M.','lipiec 2026','img/opinie/aneta-m.webp','Profesjonalnie i sympatycznie. Szczerze polecam!'],
+  ['Marcin Z.','sierpień 2026','img/opinie/marcin-z.webp','Bardzo polecam Pana Mirosława Dolińskiego eksperta na rynku nieruchomości, Pan Mirosław jest osobą godną zaufania i wszelkiej pomocy. Transakcja kupna mieszkania była przeprowadzona wzorowo na każdym etapie, szybko i solidnie. Panie Mirku bardzo dziękuję i pozdrawiam :)']
+]];
+/* ===== KONIEC USTAWIEŃ ===== */
+
+const $ = (s, o = document) => o.querySelector(s), $$ = (s, o = document) => [...o.querySelectorAll(s)];
+const adres = new URLSearchParams(location.search);
+window.dataLayer = window.dataLayer || [];
+
+// wersja hasła
+const klucze = Object.keys(WERSJE);
+const wersja = WERSJE[adres.get('v')] ? adres.get('v') : 'c';
+window.clarity = window.clarity || function () { (clarity.q = clarity.q || []).push(arguments) };
+// Wyceniarka: prawdziwy widget, gdy jest nazwa. Przy podglądzie z dysku kopia bez połączenia z siecią.
+const PODGLAD = true;
+const widget = WYCENIARKA ? `https://adresometr.pl/widget/${WYCENIARKA}.js` : PODGLAD ? 'wyceniarka-demo.js' : '';
+let opcja, haslo = wersja;
+function ustaw(o, h = haslo) {
+  opcja = o === 'wyceniarka' && widget ? 'wyceniarka' : 'formularz'; haslo = h; // bez widgetu zawsze zostaje formularz
+  const w = opcja === 'wyceniarka', miejsce = $('#wyceniarka');
+  const [przed, po] = PODKRESL ? WERSJE[h][0].split(PODKRESL) : [WERSJE[h][0]];
+  $('#haslo').textContent = przed;
+  if (po !== undefined) {
+    const k = document.createElement('span'); k.className = 'kreska'; k.textContent = PODKRESL;
+    k.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C38 6 84 4 128 5s56 2 69 3C150 8 92 10 46 16"/></svg>');
+    // znak po podkreśleniu (przecinek, pytajnik) zostaje w tej samej linijce
+    const razem = document.createElement('span'); razem.style.whiteSpace = 'nowrap';
+    const znak = (po.match(/^[,.?!]+/) || [''])[0];
+    razem.append(k, znak);
+    $('#haslo').append(razem, po.slice(znak.length));
+  }
+  $('#podhaslo').replaceChildren(...(w ? POD_WYCENIARKA[h] : WERSJE[h][1]).split('*').map((t, i) => {
+    if (i % 2 === 0) return t;
+    const m = document.createElement('mark'); m.textContent = t; return m;
+  }));
+  $$('[data-formularz]').forEach(x => x.hidden = w); miejsce.hidden = !w; $('#wyceniarka-dol').hidden = !w;
+  $$('[data-do], [data-cta], #przyklejony .btn:not(.tel)').forEach(x => x.href = w ? '#wyceniarka' : '#karta-gora');
+  $$('[data-cta]').forEach(a => a.textContent = w ? 'Wyceń swoją nieruchomość' : 'Poproś o bezpłatną wycenę');
+  if (w && !miejsce.firstChild) {
+    wstaw(miejsce).then(() => {
+      // druga wyceniarka wczytuje się dopiero, gdy ktoś zjeżdża w stronę dołu
+      const d = new IntersectionObserver(x => {
+        if (!x[0].isIntersecting) return;
+        d.disconnect();
+        wstaw($('#wyceniarka-dol')).catch(() => { $('#wyceniarka-dol').hidden = true; $('[data-formularz=dol]').hidden = false; });
+      }, { rootMargin: '1500px' });
+      d.observe($('#wyceniarka-dol'));
+    }).catch(() => ustaw('formularz')); // wyceniarka się nie wczytała: wraca formularz
+  }
+}
+// Skrypt Adresometru wstawia się sam tylko raz na stronę, w pierwsze miejsce z nazwą widgetu.
+// Przed drugim wstawieniem zdejmujemy jego znacznik „już wczytany” i nazwę z pierwszego miejsca.
+function wstaw(miejsce) {
+  return new Promise((ok, zle) => {
+    $$('[data-adresometr-widget]').forEach(x => x.removeAttribute('data-adresometr-widget'));
+    Object.keys(window).filter(k => k.startsWith('__adresometrWidget_')).forEach(k => { window[k] = false; });
+    const m = document.createElement('div'); m.className = 'aw-miejsce'; m.dataset.adresometrWidget = WYCENIARKA || 'dolinski-demo'; miejsce.append(m);
+    const s = document.createElement('script'); s.src = widget; s.async = true;
+    s.onload = () => m.shadowRoot ? ok() : zle(); s.onerror = zle;
+    document.head.append(s);
+  });
+}
+ustaw(adres.get('opcja') || OPCJA);
+clarity('set', 'wersja', wersja); clarity('set', 'opcja', opcja);
+dataLayer.push({ event: 'lp_wersja', wersja, opcja });
+
+// formularz: kafle prowadzą dalej same
+$$('[data-formularz]').forEach(karta => {
+  const gdzie = karta.dataset.formularz;
+  karta.append($('#formularz').content.cloneNode(true));
+  const form = $('form', karta), kroki = $$('[data-krok]', karta);
+  form.id = 'meta-' + gdzie;
+  form.form_id.value = 'meta-' + gdzie;
+  form.wersja.value = wersja; form.opcja.value = opcja;
+  form.event_id.value = (crypto.randomUUID && crypto.randomUUID()) || Date.now() + '-' + Math.random().toString(16).slice(2);
+  ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term', 'placement', 'site', 'fbclid'].forEach(n => form.elements[n].value = adres.get(n) || '');
+  [['name', 'imie'], ['phone', 'tel'], ['email', 'mail'], ['privacy', 'zgoda']].forEach(([n, l]) => {
+    form.elements[n].id = gdzie + '-' + n;
+    const et = $(`[data-for=${l}]`, karta); if (et) et.htmlFor = gdzie + '-' + n;
+  });
+  const pokaz = (nr, fokus = true) => {
+    kroki.forEach(k => k.hidden = +k.dataset.krok !== nr);
+    $('.licznik', karta).textContent = nr + ' z 3';
+    $('.postep i', karta).style.width = nr * 33.34 + '%';
+    if (fokus) { const c = $(nr === 3 ? 'input[name=name]' : '.kafel', kroki[nr - 1]); c && c.focus({ preventScroll: true }); }
+    if (nr === 3) form.dispatchEvent(new CustomEvent('lp:krok3', { bubbles: true })); // tu renderujemy Turnstile
+    dataLayer.push({ event: 'lp_krok', krok: nr, formularz: gdzie, wersja });
+  };
+  $$('.kafel', karta).forEach(k => k.addEventListener('click', () => {
+    const grupa = k.closest('[data-pole]');
+    $$('.kafel', grupa).forEach(x => x.setAttribute('aria-pressed', x === k));
+    form.elements[grupa.dataset.pole].value = k.textContent;
+    pokaz(+k.closest('[data-krok]').dataset.krok + 1);
+  }));
+  $$('.wroc', karta).forEach(b => b.addEventListener('click', () => pokaz(+b.closest('[data-krok]').dataset.krok - 1)));
+
+  // NA STRONIE: zgłoszenie wysyła skrypt motywu (submitLeadForm). Jeśli się nie wczytał, nie udajemy wysyłki i pokazujemy telefon.
+  if (false) form.addEventListener('submit', e => {
+    e.preventDefault();
+    if (window.btAjax) return;
+    const m = $('.form-message--error', karta); m.textContent = 'Formularz jeszcze się wczytuje. Spróbuj za chwilę albo zadzwoń: 691 847 870.'; m.hidden = false;
+  });
+  // PODGLĄD Z DYSKU: udaje wysyłkę, żeby dało się przejść cały formularz.
+  else form.addEventListener('submit', e => {
+    e.preventDefault();
+    const blad = (pole, txt) => {
+      const g = pole.closest('.form-group'); g.classList.toggle('error', !!txt);
+      let s = $('.error-message', g);
+      if (txt && !s) { s = document.createElement('span'); s.className = 'error-message'; g.append(s); }
+      if (s) s.textContent = txt;
+      return !txt;
+    };
+    const ok = [
+      blad(form.elements.name, form.elements.name.value.trim() ? '' : 'Wpisz swoje imię'),
+      blad(form.phone, form.phone.value.replace(/\D/g, '').replace(/^(00)?48(?=\d{9}$)/, '').length === 9 ? '' : 'Wpisz 9 cyfr numeru telefonu'),
+      blad(form.email, /^\S+@\S+\.\S{2,}$/.test(form.email.value.trim()) ? '' : 'Wpisz poprawny adres e-mail'),
+      blad(form.privacy, form.privacy.checked ? '' : 'Zaznacz zgodę, żebym mógł oddzwonić')
+    ];
+    if (ok.includes(false)) { $('.error input', form).focus(); return; }
+    form.hidden = true;
+    $('.form-message--success', karta).hidden = false;
+  });
+});
+
+// opinie
+OPINIE.forEach((rzad, i) => {
+  const zestaw = document.createElement('div'); zestaw.className = 'zestaw';
+  rzad.forEach(o => {
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'op';
+    b.innerHTML = '<span class="op-k"><svg class="g" viewBox="0 0 24 24" aria-hidden="true"><use href="#g"/></svg></span><span class="gw" role="img" aria-label="5 gwiazdek na 5">★★★★★</span><p></p>';
+    const kto = document.createElement('span'); kto.innerHTML = '<b></b><small></small>'; $('b', kto).textContent = o[0]; $('small', kto).textContent = o[1];
+    const foto = /^#/.test(o[2]), av = document.createElement(foto ? 'span' : 'img'); av.className = 'aw';
+    if (foto) { av.style.background = o[2]; av.textContent = o[0][0]; av.setAttribute('aria-hidden', 'true'); } else { av.src = o[2]; av.alt = ''; av.width = av.height = 40; }
+    $('.op-k', b).prepend(av, kto);
+    $('p', b).textContent = o[3];
+    if (o[3].length > 135) b.insertAdjacentHTML('beforeend', '<span class="wiecej">Więcej</span>');
+    b.dataset.nr = rzad.indexOf(o); zestaw.append(b);
+  });
+  const kopia = zestaw.cloneNode(true); kopia.classList.add('kopia'); kopia.setAttribute('aria-hidden', 'true'); $$('button', kopia).forEach(b => b.tabIndex = -1);
+  const tor = $(`[data-rzad="${i}"]`); tor.append(zestaw, kopia);
+  tor.addEventListener('click', e => {
+    const b = e.target.closest('.op'); if (!b) return;
+    const o = rzad[b.dataset.nr]; $('#okno p').textContent = o[3]; $('#okno .op-k').innerHTML = $('.op-k', b).innerHTML; $('#okno').showModal();
+  });
+});
+$('#okno').addEventListener('click', e => e.target === e.currentTarget && e.currentTarget.close());
+$$('.stop').forEach(b => b.addEventListener('click', e => {
+  const stoi = b.closest('.opinie').classList.toggle('stoi');
+  e.target.textContent = stoi ? 'Przewijaj dalej' : 'Zatrzymaj'; e.target.setAttribute('aria-pressed', stoi);
+}));
+
+// film: ładuje się dopiero po kliknięciu. Na stronie przycisk play jest tylko wtedy, gdy FILM ma adres. W podglądzie widać go zawsze.
+if (FILM || PODGLAD || adres.get('film')) {
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'graj'; b.innerHTML = '<i></i><span></span>';
+  $('span', b).textContent = FILM_PODPIS; $('#film').append(b);
+  b.addEventListener('click', () => {
+    if (!FILM) { $('span', b).textContent = 'Tu będzie film. Czekamy na nagranie.'; return; }
+    const mp4 = /\.mp4(\?|$)/.test(FILM), v = document.createElement(mp4 ? 'video' : 'iframe');
+    v.src = mp4 ? FILM : FILM + (FILM.includes('?') ? '&' : '?') + 'autoplay=1&playsinline=1';
+    if (mp4) Object.assign(v, { controls: true, autoplay: true, playsInline: true }); else v.allow = 'autoplay; fullscreen';
+    $('#film').replaceChildren(v); dataLayer.push({ event: 'lp_film', wersja });
+  });
+}
+
+// pasek na dole ekranu: widać go tylko wtedy, gdy nie widać żadnego formularza
+const widoczne = new Set();
+const obs = new IntersectionObserver(w => {
+  w.forEach(x => x.isIntersecting ? widoczne.add(x.target) : widoczne.delete(x.target));
+  $('#przyklejony').classList.toggle('widac', !widoczne.size);
+});
+$$('[data-formularz], .wyceniarka').forEach(k => obs.observe(k));
+
+// pasek podglądu
+const pasek = () => { $$('.podg [data-o]').forEach(x => x.setAttribute('aria-pressed', x.dataset.o === opcja)); $$('.podg [data-v]').forEach(x => x.setAttribute('aria-pressed', x.dataset.v === haslo)); };
+$$('.podg [data-o]').forEach(b => b.addEventListener('click', () => { ustaw(b.dataset.o); pasek(); }));
+$$('.podg [data-v]').forEach(b => b.addEventListener('click', () => { ustaw(opcja, b.dataset.v); pasek(); }));
+pasek();
+/*TELJS*/
+</script>
+</body>
+</html>
