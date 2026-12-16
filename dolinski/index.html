@@ -502,7 +502,7 @@ addEventListener('resize', pasujHaslo);
 if (document.fonts) document.fonts.ready.then(pasujHaslo);
 // krótkie słowa (i, o, w, Ci) i dwa ostatnie słowa nie zostają same w linijce
 function bezSierot(t) {
-  return t.replace(/(?<=\s)(\S{1,2})\s/g, '$1\u00a0').replace(/\s(\S+)\s(\S+)$/, ' $1\u00a0$2');
+  return t.split(' ').reduce((x, y, i, w) => x + (w[i - 1].length < 3 || i === w.length - 1 ? '\u00a0' : ' ') + y);
 }
 function ustaw(o, h = haslo) {
   opcja = o === 'wyceniarka' && widget ? 'wyceniarka' : 'formularz'; haslo = h; // bez widgetu zawsze zostaje formularz
