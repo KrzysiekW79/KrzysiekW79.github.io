@@ -36,7 +36,8 @@ h2{font-size:clamp(28px,4.4vw,42px);font-weight:700;color:var(--granat)}
 .pasek .btn{min-height:44px;padding:6px 12px;border-radius:10px;font-size:15px;line-height:1.05;text-align:center;width:min-content}
 @media(max-width:374px){.pasek a:not(.btn) svg{display:none}.pasek-p{gap:9px}.pasek .btn{padding:6px 9px}}
 .pasek svg,.dzwon svg{width:20px;height:20px;fill:none;stroke:var(--zloto);stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
-h1{font-size:min(7.4vw,max(29px,5vw));font-weight:700;line-height:1.3;margin-top:22px}
+h1{text-wrap:wrap;font-size:min(7.3vw,max(29px,5vw));font-weight:700;line-height:1.3;margin-top:22px}
+.linia{display:block;white-space:nowrap}
 .kreska{position:relative;display:inline-block;white-space:nowrap}
 .kreska svg{position:absolute;left:-2%;bottom:-.07em;width:104%;height:.2em;overflow:visible;pointer-events:none;animation:rysuj .7s .35s ease-out both}
 .kreska path{fill:none;stroke:#ff3b30;stroke-width:.075em;stroke-linecap:round;stroke-linejoin:round;vector-effect:non-scaling-stroke}
@@ -168,10 +169,10 @@ footer .w{display:flex;flex-wrap:wrap;gap:6px 24px}
 
 @media (min-width:900px){
   .gora{padding-bottom:64px}
-  .gora-s{display:grid;grid-template-columns:1.05fr .95fr;grid-template-rows:auto 1fr;gap:0 56px;align-items:start;padding-top:20px}
+  .gora-s{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-rows:auto 1fr;gap:0 56px;align-items:start;padding-top:20px}
   .gora-s .karta,.gora-s .wyceniarka{grid-column:2;grid-row:1/3}
   .kto{display:none}
-  h1{font-size:min(46px,3.9vw);line-height:1.25;margin-top:14px}
+  h1{font-size:min(45px,3.8vw);line-height:1.25;margin-top:14px}
   .duze{display:block;position:relative;margin-top:24px;border-radius:18px;overflow:hidden}
   .duze img{width:100%;aspect-ratio:6/5;object-fit:cover;object-position:50% 22%}
   .duze figcaption{position:absolute;inset:auto 0 0;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 16px;padding:70px 22px 20px;background:linear-gradient(transparent,rgba(5,13,36,.88) 62%)}
@@ -407,14 +408,24 @@ const WYCENIARKA = '';
 // Film: adres pliku .mp4 albo adres do osadzenia (YouTube/Vimeo embed). Pusty = na stronie w tym miejscu zostaje samo zdjęcie.
 const FILM = '';
 const FILM_PODPIS = 'Posłuchaj, jak skutecznie sprzedaję nieruchomości';
-// Dwa hasła do testu: [hasło, zdanie pod nim przy formularzu, słowa z hasła pod czerwoną kreską]. Słowa między *gwiazdkami* w zdaniu pod hasłem dostają złote tło. Wersję można wymusić adresem: ?v=a, ?v=c
+// Dwa hasła do testu. Wersję można wymusić adresem: ?v=a, ?v=c
+// Hasło ma osobny podział na linijki dla komputera i telefonu: znak | to nowa linijka, słowa między *gwiazdkami* dostają czerwoną kreskę.
+// W zdaniu pod hasłem (pod) słowa między *gwiazdkami* dostają złote tło.
 const WERSJE = {
-  a: ['Ile dziś dostaniesz za swoją nieruchomość w Warszawie?', 'Zrobię *bezpłatną wycenę* na podstawie cen, które kupujący naprawdę zapłacili w Twojej okolicy.', 'w Warszawie'],
-  c: ['Sprzedam Twoją Nieruchomość w Warszawie, a prowizję zapłacisz dopiero po akcie', 'Zacznij od *bezpłatnej wyceny*. Oddzwonię tego samego dnia i opowiem Ci o Twoich możliwościach.', 'Nieruchomość w Warszawie']
+  a: {
+    komputer: 'Ile dziś dostaniesz|za swoją nieruchomość|*w Warszawie*?',
+    telefon: 'Ile dziś dostaniesz za swoją|nieruchomość *w Warszawie*?',
+    pod: 'Zrobię *bezpłatną wycenę* na podstawie cen, które kupujący naprawdę zapłacili w Twojej okolicy.'
+  },
+  c: {
+    komputer: 'Sprzedam Twoją|*Nieruchomość w Warszawie*,|a prowizję zapłacisz|dopiero po akcie',
+    telefon: 'Sprzedam Twoją|*Nieruchomość w Warszawie*,|a prowizję zapłacisz|dopiero po akcie',
+    pod: 'Zacznij od *bezpłatnej wyceny*. Oddzwonię tego samego dnia i opowiem Ci o Twoich możliwościach.'
+  }
 };
 // Zdanie pod hasłem, gdy na górze jest wyceniarka
 const POD_WYCENIARKA = {
-  a: 'Zacznij od *bezpłatnej wyceny*. Podaj adres i metraż, a resztą zajmę się ja.',
+  a: 'Zacznij od *bezpłatnej wyceny*. Podaj adres i metraż, a\u00a0resztą\u00a0zajmę\u00a0się\u00a0ja.',
   c: 'Zacznij od *bezpłatnej wyceny*. Oddzwonię tego samego dnia i opowiem Ci o Twoich możliwościach.'
 };
 // Opinie słowo w słowo z wizytówki Google. Rzędy 1 i 2 stoją pod wyceną, rzędy 3 i 4 (inne osoby) pod sprzedanymi. [imię, data, zdjęcie z profilu albo kolor kółka z inicjałem, pełna treść].
@@ -461,21 +472,38 @@ window.clarity = window.clarity || function () { (clarity.q = clarity.q || []).p
 const PODGLAD = true;
 const widget = WYCENIARKA ? `https://adresometr.pl/widget/${WYCENIARKA}.js` : PODGLAD ? 'wyceniarka-demo.js' : '';
 let opcja, haslo = wersja;
+const komputer = matchMedia('(min-width:900px)');
+komputer.addEventListener('change', rysujHaslo);
+function rysujHaslo() {
+  $('#haslo').replaceChildren(...WERSJE[haslo][komputer.matches ? 'komputer' : 'telefon'].split('|').flatMap(linia => {
+    const l = document.createElement('span'); l.className = 'linia';
+    linia.split('*').forEach((t, i) => {
+      if (i % 2 === 0) { l.append(t); return; }
+      const k = document.createElement('span'); k.className = 'kreska'; k.textContent = t;
+      k.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C38 6 84 4 128 5s56 2 69 3C150 8 92 10 46 16"/></svg>');
+      l.append(k);
+    });
+    return [l, ' '];
+  }));
+  pasujHaslo();
+}
+// Gdy najdłuższa linijka nie mieści się w kolumnie (inny font, bardzo wąski ekran), hasło się zmniejsza zamiast wychodzić poza ekran.
+function pasujHaslo() {
+  const h = $('#haslo'); h.style.fontSize = '';
+  const r = document.createRange(), najdluzsza = Math.max(...$$('.linia', h).map(l => { r.selectNodeContents(l); return r.getBoundingClientRect().width; }));
+  if (najdluzsza > h.clientWidth) h.style.fontSize = Math.floor(parseFloat(getComputedStyle(h).fontSize) * h.clientWidth / najdluzsza * 10) / 10 + 'px';
+}
+addEventListener('resize', pasujHaslo);
+if (document.fonts) document.fonts.ready.then(pasujHaslo);
+// krótkie słowa (i, o, w, Ci) i dwa ostatnie słowa nie zostają same w linijce
+function bezSierot(t) {
+  return t.replace(/(?<=\s)(\S{1,2})\s/g, '$1\u00a0').replace(/\s(\S+)\s(\S+)$/, ' $1\u00a0$2');
+}
 function ustaw(o, h = haslo) {
   opcja = o === 'wyceniarka' && widget ? 'wyceniarka' : 'formularz'; haslo = h; // bez widgetu zawsze zostaje formularz
   const w = opcja === 'wyceniarka', miejsce = $('#wyceniarka');
-  const podkresl = WERSJE[h][2], [przed, po] = podkresl ? WERSJE[h][0].split(podkresl) : [WERSJE[h][0]];
-  $('#haslo').textContent = przed;
-  if (po !== undefined) {
-    const k = document.createElement('span'); k.className = 'kreska'; k.textContent = podkresl;
-    k.insertAdjacentHTML('beforeend', '<svg viewBox="0 0 200 20" preserveAspectRatio="none" aria-hidden="true"><path d="M3 11C38 6 84 4 128 5s56 2 69 3C150 8 92 10 46 16"/></svg>');
-    // znak po podkreśleniu (przecinek, pytajnik) zostaje w tej samej linijce
-    const razem = document.createElement('span'); razem.style.whiteSpace = 'nowrap';
-    const znak = (po.match(/^[,.?!]+/) || [''])[0];
-    razem.append(k, znak);
-    $('#haslo').append(razem, po.slice(znak.length));
-  }
-  $('#podhaslo').replaceChildren(...(w ? POD_WYCENIARKA[h] : WERSJE[h][1]).split('*').map((t, i) => {
+  rysujHaslo();
+  $('#podhaslo').replaceChildren(...bezSierot(w ? POD_WYCENIARKA[h] : WERSJE[h].pod).split('*').map((t, i) => {
     if (i % 2 === 0) return t;
     const m = document.createElement('mark'); m.textContent = t; return m;
   }));
